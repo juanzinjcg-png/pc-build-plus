@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCBuilder+ | Monte o PC Perfeito</title>
+
+  <!-- Fonte e AOS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #f5f5f5;
+      background-color: #0d1117;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    header {
+      background: linear-gradient(90deg, #0061ff, #60efff);
+      color: white;
+      text-align: center;
+      padding: 6rem 1rem;
+    }
+    header h1 { font-size: 3rem; margin-bottom: 1rem; }
+    header p { font-size: 1.3rem; margin-bottom: 2rem; }
+    .btn {
+      background: white;
+      color: #0061ff;
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #0061ff;
+      color: white;
+      box-shadow: 0 0 20px rgba(96,239,255,0.6);
+    }
+    section {
+      padding: 4rem 2rem;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+    h2 {
+      color: #60efff;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+    .simulador {
+      margin-top: 3rem;
+      background: #161b22;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(96,239,255,0.1);
+    }
+    select {
+      background: #0d1117;
+      color: #fff;
+      border: 2px solid #60efff;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      font-size: 1rem;
+      outline: none;
+      cursor: pointer;
+      margin: 0.5rem;
+    }
+    .resultado {
+      margin-top: 2rem;
+      background: #0d1117;
+      border: 1px solid #60efff;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: left;
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+    .resultado ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+    .resultado li {
+      padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    footer {
+      background: #06090f;
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #999;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header data-aos="fade-down">
+    <h1>PCBuilder+</h1>
+    <p>Monte o PC perfeito. Agora com orçamento inteligente 💡</p>
+    <a href="#simulador" class="btn" data-aos="zoom-in" data-aos-delay="200">Monte o seu agora</a>
+  </header>
+
+  <!-- Simulador interativo -->
+  <section id="simulador">
+    <h2 data-aos="fade-right">Monte seu PC Ideal</h2>
+    <div class="simulador" data-aos="zoom-in">
+      <p>Escolha o <strong>tipo de uso</strong> e o <strong>nível de orçamento</strong>:</p>
+      <br>
+      <div>
+        <select id="tipoUso">
+          <option value="">Tipo de uso...</option>
+          <option value="jogos">🎮 Jogos</option>
+          <option value="trabalho">💼 Trabalho / Escritório</option>
+          <option value="edicao">🎨 Edição / Design</option>
+          <option value="estudo">📚 Estudo / Uso leve</option>
+        </select>
+        <select id="orcamento">
+          <option value="">Orçamento...</option>
+          <option value="baixo">💸 Baixo</option>
+          <option value="medio">⚖️ Médio</option>
+          <option value="alto">💎 Alto</option>
+        </select>
+      </div>
+
+      <div class="resultado" id="resultado">
+        <h3>Sua configuração recomendada 💻</h3>
+        <ul id="listaPecas"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 PCBuilder+ — Todos os direitos reservados.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+
+    const tipoUso = document.getElementById("tipoUso");
+    const orcamento = document.getElementById("orcamento");
+    const resultado = document.getElementById("resultado");
+    const lista = document.getElementById("listaPecas");
+
+    const configuracoes = {
+      jogos: {
+        baixo: [
+          "CPU: Ryzen 5 5500",
+          "GPU: GTX 1660 Super",
+          "RAM: 16GB DDR4",
+          "SSD: 480GB",
+          "Fonte: 500W 80+ Bronze",
+          "Placa-mãe: B450M",
+          "Gabinete: Gamer simples com LED"
+        ],
+        medio: [
+          "CPU: Ryzen 5 5600X",
+          "GPU: RTX 4060 8GB",
+          "RAM: 16GB DDR4 3200MHz",
+          "SSD: NVMe 1TB",
+          "Fonte: 650W 80+ Bronze",
+          "Placa-mãe: B550M Gaming",
+          "Gabinete: Vidro temperado RGB"
+        ],
+        alto: [
+          "CPU: Ryzen 7 7800X3D",
+          "GPU: RTX 4080 Super",
+          "RAM: 32GB DDR5 6000MHz",
+          "SSD: NVMe 2TB Gen4",
+          "Fonte: 850W 80+ Gold",
+          "Placa-mãe: X670E",
+          "Gabinete: Torre Premium com refrigeração líquida"
+        ]
+      },
+      trabalho: {
+        baixo: [
+          "CPU: Intel i3-12100",
+          "GPU: Integrada UHD 730",
+          "RAM: 8GB DDR4",
+          "SSD: 480GB",
+          "Fonte: 450W",
+          "Placa-mãe: H610M",
+          "Gabinete: Compacto silencioso"
+        ],
+        medio: [
+          "CPU: Intel i5-13400",
+          "GPU: Integrada UHD 730",
+          "RAM: 16GB DDR5",
+          "SSD: 1TB NVMe",
+          "Fonte: 500W 80+ Bronze",
+          "Placa-mãe: H610M Pro",
+          "Gabinete: Torre silenciosa"
+        ],
+        alto: [
+          "CPU: Intel i7-13700K",
+          "GPU: RTX 3060",
+          "RAM: 32GB DDR5",
+          "SSD: 2TB NVMe",
+          "Fonte: 650W 80+ Gold",
+          "Placa-mãe: Z690",
+          "Gabinete: Minimalista premium"
+        ]
+      },
+      edicao: {
+        baixo: [
+          "CPU: Ryzen 5 5600G",
+          "GPU: Integrada Vega",
+          "RAM: 16GB DDR4",
+          "SSD: 512GB NVMe",
+          "Fonte: 500W",
+          "Placa-mãe: B550M",
+          "Gabinete: Compacto ventilado"
+        ],
+        medio: [
+          "CPU: Ryzen 7 7700",
+          "GPU: RTX 4060 Ti",
+          "RAM: 32GB DDR5",
+          "SSD: 1TB NVMe",
+          "Fonte: 650W 80+ Gold",
+          "Placa-mãe: B650",
+          "Gabinete: Torre média com fluxo de ar"
+        ],
+        alto: [
+          "CPU: Ryzen 9 7950X",
+          "GPU: RTX 4080 Super",
+          "RAM: 64GB DDR5 6000MHz",
+          "SSD: 2TB NVMe Gen4",
+          "Fonte: 850W 80+ Gold",
+          "Placa-mãe: X670E Creator",
+          "Gabinete: Workstation profissional"
+        ]
+      },
+      estudo: {
+        baixo: [
+          "CPU: Intel i3-10100",
+          "GPU: Integrada UHD 630",
+          "RAM: 8GB DDR4",
+          "SSD: 256GB",
+          "Fonte: 400W",
+          "Placa-mãe: H410M",
+          "Gabinete: Básico compacto"
+        ],
+        medio: [
+          "CPU: Intel i5-12400",
+          "GPU: Integrada UHD 730",
+          "RAM: 16GB DDR4",
+          "SSD: 512GB",
+          "Fonte: 450W 80+ Bronze",
+          "Placa-mãe: H610M",
+          "Gabinete: Pequeno e silencioso"
+        ],
+        alto: [
+          "CPU: Ryzen 7 7700",
+          "GPU: RTX 4060",
+          "RAM: 32GB DDR5",
+          "SSD: 1TB NVMe",
+          "Fonte: 600W 80+ Gold",
+          "Placa-mãe: B650M",
+          "Gabinete: Design moderno e compacto"
+        ]
+      }
+    };
+
+    function gerarConfiguracao() {
+      const uso = tipoUso.value;
+      const preco = orcamento.value;
+
+      if (!uso || !preco) {
+        resultado.style.display = "none";
+        return;
+      }
+
+      lista.innerHTML = "";
+      configuracoes[uso][preco].forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        lista.appendChild(li);
+      });
+
+      resultado.style.display = "block";
+    }
+
+    tipoUso.addEventListener("change", gerarConfiguracao);
+    orcamento.addEventListener("change", gerarConfiguracao);
+  </script>
+</body>
+</html>
